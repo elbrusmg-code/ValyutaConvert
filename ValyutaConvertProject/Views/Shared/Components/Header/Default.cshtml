@@ -1,0 +1,60 @@
+﻿@model Bio
+<!-- ══════════════════════ CANVAS BG ══════════════════════ -->
+<canvas id="bgCanvas"></canvas>
+<div class="noise"></div>
+
+<!-- ══════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a asp-controller="Home" asp-action="index" class="nav-logo">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="~/img/@Model.ImagePath" alt="@Model.Name" id="logo" />
+            }
+            else
+            {
+                <div class="logo-mark">
+                    <span class="logo-n">N</span>
+                    <div class="logo-pulse"></div>
+                </div>
+                <span class="logo-text">@Model.Name</span>
+            }
+        </a>
+
+        <ul class="nav-links">
+            <li>
+                <a asp-controller="Home" asp-action="index" class="nav-link active">
+                    Konvertor
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Home" asp-action="Rates" class="nav-link">
+                    Məzənnələr
+                </a>
+            </li>
+
+            <li>
+                <a asp-controller="Home" asp-action="About" class="nav-link ">
+                    Haqqında
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="live-dot">
+                <span class="dot"></span>
+                <span>CANLI</span>
+            </div>
+            <button class="btn-nav" id="themeToggle">☀</button>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+        <a href="#converter">Konvertor</a>
+        <a href="#rates">Məzənnələr</a>
+        <a href="#products">Məhsullar</a>
+        <a href="#about">Haqqında</a>
+    </div>
+</nav>

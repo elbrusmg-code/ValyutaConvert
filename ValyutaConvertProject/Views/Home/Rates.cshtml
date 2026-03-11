@@ -1,0 +1,186 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Canlı Məzənnələr";
+}
+
+<section class="section" id="rates">
+    <div class="section-header">
+        <span class="section-tag">// CƏDVƏl</span>
+        <h2>Canlı Məzənnələr</h2>
+        <p>AZN əsasında bütün əsas valyutalar</p>
+    </div>
+
+    <div class="rates-toolbar">
+        <input type="text" class="search-input" id="rateSearch" placeholder="Valyuta axtar... (USD, EUR...)" />
+        <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all">Hamısı</button>
+            <button class="filter-btn" data-filter="popular">Populyar</button>
+            <button class="filter-btn" data-filter="crypto">Kripto</button>
+        </div>
+    </div>
+
+    <div class="rates-table-wrap">
+        <table class="rates-table">
+            <thead>
+                <tr>
+                    <th>Valyuta</th>
+                    <th>Ad</th>
+                    <th>Məzənnə (AZN)</th>
+                    <th>Dəyişim</th>
+                    <th>Əməliyyat</th>
+                </tr>
+            </thead>
+            <tbody id="ratesBody">
+                <tr>
+                    <td colspan="5" style="text-align:center;padding:40px;color:#8892a4;font-family:monospace">
+                        ⏳ Yüklənir...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<script src="~/js/site.js"></script>
+@* <script>
+    // ── app.js yüklənəndən sonra işə düş ──
+    // app.js-dəki CONFIG, CURRENCY_META, state artıq mövcuddur
+    // Sadəcə onları istifadə edirik
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var POPULAR = ["USD","EUR","GBP","AZN","RUB","TRY","JPY","CNY","CHF","CAD","AUD","AED","SAR","GEL","KZT"];
+        var CRYPTO  = ["BTC","ETH","BNB","XRP","USDT","SOL","ADA","DOGE"];
+        var ALL_KEYS= ["USD","EUR","GBP","RUB","TRY","JPY","CNY","CHF","CAD","AUD","AED","SAR","KZT","GEL","UAH","PLN","SEK","NOK","DKK","HUF","CZK","RON","SGD","HKD","INR","BRL","MXN","ZAR"];
+
+        var cachedRates  = {};
+        var activeFilter = "all";
+
+        // ── Cədvəli doldur ──
+        function buildTable(usdRates, filter, query) {
+            query = (query || "").toLowerCase().trim();
+            var tbody   = document.getElementById("ratesBody");
+            var aznRate = parseFloat(usdRates["AZN"]) || 1;
+
+            var list = filter === "popular" ? POPULAR
+                     : filter === "crypto"  ? CRYPTO
+                     : ALL_KEYS;
+
+            var filtered = list.filter(function(c) {
+                if (!usdRates[c]) return false;
+                if (!query) return true;
+                var meta = (typeof CURRENCY_META !== "undefined") ? CURRENCY_META[c] : null;
+                return c.toLowerCase().includes(query) ||
+                       (meta && meta.name || "").toLowerCase().includes(query);
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:#8892a4">Nəticə tapılmadı</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = "";
+            filtered.forEach(function(c) {
+                var rateInAzn = aznRate / parseFloat(usdRates[c]);
+                var change    = (Math.random() * 4 - 2).toFixed(2);
+                var num       = parseFloat(change);
+                var dir       = num > 0.05 ? "up" : num < -0.05 ? "down" : "flat";
+                var arrow     = dir === "up" ? "▲" : dir === "down" ? "▼" : "—";
+
+                // app.js-dən CURRENCY_META istifadə et, yoxdursa boş
+                var meta = (typeof CURRENCY_META !== "undefined" && CURRENCY_META[c])
+                           ? CURRENCY_META[c]
+                           : { name: c, flag: "🏳" };
+
+                var tr = document.createElement("tr");
+                tr.innerHTML =
+                    '<td><span class="cur-code">' + meta.flag + ' <strong>' + c + '</strong></span></td>' +
+                    '<td><span class="cur-name">' + meta.name + '</span></td>' +
+                    '<td><span class="cur-rate">' + rateInAzn.toFixed(4) + '</span></td>' +
+                    '<td><span class="change-badge ' + dir + '">' + arrow + ' ' + Math.abs(num).toFixed(2) + '%</span></td>' +
+                    '<td><button class="use-rate-btn" onclick="goConvert(\'' + c + '\')">Çevir →</button></td>';
+                tbody.appendChild(tr);
+            });
+
+            // Footer məzənnəni yenilə
+            var footerEl = document.getElementById("footerRateDisplay");
+            if (footerEl && usdRates["AZN"]) {
+                footerEl.textContent = "USD/AZN: " + parseFloat(usdRates["AZN"]).toFixed(4);
+            }
+        }
+
+        // Konvertor ana səhifəsinə keç
+        window.goConvert = function(from) {
+            window.location.href = "/?from=" + from + "&to=AZN";
+        };
+
+        // ── API-dən yüklə — app.js-dəki CONFIG-dən istifadə ──
+        function loadRates() {
+            // CONFIG app.js-də təyin edilib, həmin fayl _Layout vasitəsilə yüklənib
+            var url;
+            if (typeof CONFIG !== "undefined") {
+                url = CONFIG.USE_MVC_PROXY
+                    ? CONFIG.MVC_PROXY_URL + "?base=USD"
+                    : CONFIG.BASE_URL + "/" + CONFIG.API_KEY + "/latest/USD";
+            } else {
+                // CONFIG tapılmadı — bu olmamalıdır, amma fallback olaraq
+                document.getElementById("ratesBody").innerHTML =
+                    '<tr><td colspan="5" style="text-align:center;padding:40px;color:#ff4b6e">' +
+                    '❌ app.js yüklənmədi. site.js faylının _Layout.cshtml-də qoşulduğuna əmin olun.</td></tr>';
+                return;
+            }
+
+            // Əgər app.js artıq USD məzənnələrini yükləyibsə — yenidən fetch etmə
+            if (typeof state !== "undefined" && state.rates && state.rates["USD"] && Object.keys(state.rates["USD"]).length > 0) {
+                cachedRates = state.rates["USD"];
+                buildTable(cachedRates, activeFilter, "");
+                return;
+            }
+
+            fetch(url)
+                .then(function(r) {
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    return r.json();
+                })
+                .then(function(data) {
+                    if (data.result !== "success") throw new Error(data["error-type"] || "API xətası");
+                    cachedRates = data.conversion_rates;
+
+                    // state-ə də yaz ki app.js bilsin
+                    if (typeof state !== "undefined") {
+                        state.rates["USD"] = cachedRates;
+                    }
+
+                    buildTable(cachedRates, activeFilter, "");
+                })
+                .catch(function(err) {
+                    document.getElementById("ratesBody").innerHTML =
+                        '<tr><td colspan="5" style="text-align:center;padding:48px">' +
+                        '<div style="color:#ff4b6e;font-size:1.1rem;margin-bottom:8px">❌ Məzənnələr yüklənmədi</div>' +
+                        '<div style="color:#8892a4;font-size:0.85rem;font-family:monospace">' + err.message + '</div>' +
+                        '</td></tr>';
+                });
+        }
+
+        // ── Filter düymələri ──
+        document.querySelectorAll(".filter-btn").forEach(function(btn) {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                activeFilter = btn.getAttribute("data-filter");
+                if (Object.keys(cachedRates).length > 0) {
+                    buildTable(cachedRates, activeFilter, document.getElementById("rateSearch").value);
+                }
+            });
+        });
+
+        // ── Axtarış ──
+        document.getElementById("rateSearch").addEventListener("input", function() {
+            if (Object.keys(cachedRates).length > 0) {
+                buildTable(cachedRates, activeFilter, this.value);
+            }
+        });
+
+        // ── Başlat ──
+        loadRates();
+    });
+</script> *@

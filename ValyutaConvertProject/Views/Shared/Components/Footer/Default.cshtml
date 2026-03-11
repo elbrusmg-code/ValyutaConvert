@@ -1,0 +1,84 @@
+﻿@model ValyutaConvertProject.Models.FooterViewModel
+
+<footer class="footer">
+    <div class="footer-top">
+
+        @* ── Brand + Logo + Sosial linklər ── *@
+        <div class="footer-brand">
+            <div class="footer-logo">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="~/img/@Model.ImagePath" alt="NexRate" class="footer-logo-img" />
+                }
+                else
+                {
+                    @* <div class="logo-mark sm">
+                        <span class="logo-n">N</span>
+                    </div>
+                    <span class="logo-text">Nex<strong>Rate</strong></span> *@
+                }
+            </div>
+
+            <p class="footer-tagline">Dünya pulu, bir kliklə.</p>
+
+            @* DB-dən gələn sosial linklər *@
+            <div class="footer-social">
+                @foreach (var s in Model.socialLinks)
+                {
+                    <a href="@s.Url"
+                       class="social-btn"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="@s.Name">
+                        @s.Icon
+                    </a>
+                }
+            </div>
+        </div>
+
+        @* ── Nav linklər ── *@
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a asp-controller="Home" asp-action="Index">Konvertor</a>
+                <a asp-controller="Home" asp-action="Rates">Canlı Məzənnə</a>
+                <a href="#">API Sənədlər</a>
+            </div>
+            <div class="footer-col">
+                <h4>Şirkət</h4>
+                <a asp-controller="Home" asp-action="About">Haqqımızda</a>
+                <a href="#">Əlaqə</a>
+                <a href="#">Bloq</a>
+            </div>
+            <div class="footer-col">
+                <h4>Hüquqi</h4>
+                <a href="#">Məxfilik Siyasəti</a>
+                <a href="#">İstifadə Şərtləri</a>
+                <a href="#">Cookie</a>
+            </div>
+        </div>
+
+        @* ── Newsletter ── *@
+        <div class="footer-newsletter">
+            <h4>Məzənnə Xəbərləri</h4>
+            <p>Gündəlik məzənnə dəyişiklikləri emailinizə</p>
+            <div class="nl-form">
+                <input type="email" placeholder="email@example.com" />
+                <button>→</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-left">
+            <span id="currentYear"></span> © NexRate. Bütün hüquqlar qorunur.
+        </div>
+        <div class="footer-ticker-mini" id="footerTicker">
+            <span id="footerRateDisplay">USD/AZN yüklənir...</span>
+        </div>
+        <div class="footer-bottom-right">
+            ASP.NET MVC · ExchangeRate-API · SQL Server
+        </div>
+    </div>
+</footer>

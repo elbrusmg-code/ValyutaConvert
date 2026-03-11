@@ -1,0 +1,215 @@
+﻿<section class="hero" id="home">
+<div class="hero-badge">
+    <span class="badge-dot"></span>
+    Real-vaxtlı məzənnə · 170+ valyuta
+</div>
+<h1 class="hero-title">
+    <span class="line">Dünya valyutalarını</span>
+    <span class="line gradient-text">anında çevir</span>
+</h1>
+<p class="hero-sub">
+    Canlı API ilə dəqiqlik, modern interfeys ilə rahatlıq.<br />
+    Bank, biznes və şəxsi ehtiyaclar üçün.
+</p>
+
+<div class="hero-stats">
+    <div class="stat">
+        <span class="stat-num" data-target="170">0</span><span>+</span>
+        <span class="stat-label">Valyuta</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+        <span class="stat-num" data-target="99">0</span><span>%</span>
+        <span class="stat-label">Dəqiqlik</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+        <span class="stat-num" data-target="24">0</span><span>/7</span>
+        <span class="stat-label">Aktiv</span>
+    </div>
+</div>
+</section>
+
+<!-- ══════════════════════ TICKER ══════════════════════ -->
+<div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+        <span class="tick-item loading">Məzənnələr yüklənir...</span>
+    </div>
+</div>
+
+<!-- ══════════════════════ CONVERTER ══════════════════════ -->
+<section class="section" id="converter">
+    <div class="section-header">
+        <span class="section-tag">// KONVERTOR</span>
+        <h2>Valyuta Çevir</h2>
+        <p>İstədiyiniz məbləği daxil edin, ani nəticə alın</p>
+    </div>
+
+    <div class="converter-wrap">
+        <div class="converter-card" id="converterCard">
+            <!-- Glow effect -->
+            <div class="card-glow"></div>
+
+            <div class="conv-top">
+                <span class="conv-label">MÜBADİLƏ</span>
+                <div class="api-status" id="apiStatus">
+                    <span class="api-dot"></span>
+                    <span id="apiStatusText">Bağlanılır...</span>
+                </div>
+            </div>
+
+            <!-- FROM -->
+            <div class="conv-row">
+                <div class="conv-field">
+                    <label>Məbləğ</label>
+                    <div class="input-wrap">
+                        <span class="currency-flag" id="fromFlag">🇺🇸</span>
+                        <input type="number" id="amount" value="100" min="0" step="any" placeholder="0.00" />
+                    </div>
+                </div>
+                <div class="conv-field">
+                    <label>Valyutadan</label>
+                    <div class="select-wrap">
+                        <select id="fromCurrency"></select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SWAP -->
+            <div class="swap-row">
+                <div class="swap-line"></div>
+                <button class="swap-btn" id="swapBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                    </svg>
+                </button>
+                <div class="swap-line"></div>
+                <div class="rate-chip" id="rateChip">— məzənnə —</div>
+            </div>
+
+            <!-- TO -->
+            <div class="conv-row">
+                <div class="conv-field result-field">
+                    <label>Nəticə</label>
+                    <div class="input-wrap result-wrap">
+                        <span class="currency-flag" id="toFlag">🇦🇿</span>
+                        <input type="text" id="result" readonly placeholder="—" />
+                        <button class="copy-btn" id="copyBtn" title="Kopyala">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" />
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="conv-field">
+                    <label>Valyutaya</label>
+                    <div class="select-wrap">
+                        <select id="toCurrency"></select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="convert-btn" id="convertBtn">
+                <span class="btn-text">Çevir</span>
+                <div class="btn-loader" id="btnLoader"></div>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <div class="conv-footer">
+                <span id="lastUpdate">—</span>
+                <span class="powered-by">
+                    <span class="pw-dot"></span>
+                    ExchangeRate-API
+                </span>
+            </div>
+        </div>
+
+        <!-- Sağ tərəf: mini chart + info -->
+        <div class="conv-side">
+            <div class="side-card trend-card">
+                <div class="side-title">Son 7 Gün Trendi</div>
+                <canvas id="miniChart" height="110"></canvas>
+                <div class="trend-info" id="trendInfo">—</div>
+            </div>
+            <div class="side-card popular-card">
+                <div class="side-title">Populyar Cütlər</div>
+                <div class="popular-list" id="popularList"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════ RATES TABLE ══════════════════════ -->
+<section class="section" id="rates">
+    <div class="section-header">
+        <span class="section-tag">// CƏDVƏl</span>
+        <h2>Canlı Məzənnələr</h2>
+        <p>AZN əsasında bütün əsas valyutalar</p>
+    </div>
+
+    <div class="rates-toolbar">
+        <input type="text" class="search-input" id="rateSearch" placeholder="Valyuta axtar... (USD, EUR...)" />
+        <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all">Hamısı</button>
+            <button class="filter-btn" data-filter="popular">Populyar</button>
+            <button class="filter-btn" data-filter="crypto">Kripto</button>
+        </div>
+    </div>
+
+    <div class="rates-table-wrap">
+        <table class="rates-table">
+            <thead>
+                <tr>
+                    <th>Valyuta</th>
+                    <th>Ad</th>
+                    <th>Məzənnə (AZN)</th>
+                    <th>Dəyişim</th>
+                    <th>Əməliyyat</th>
+                </tr>
+            </thead>
+            <tbody id="ratesBody">
+                <tr>
+                    <td colspan="5" class="table-loading">
+                        <div class="skeleton-rows"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section class="section about-section" id="about">
+    <div class="about-grid">
+        <div class="about-text">
+            <span class="section-tag">// HAQQIMIZDA</span>
+            <h2>Niyə NexRate?</h2>
+            <p>Real-vaxtlı məzənnə məlumatları, şəffaf əməliyyatlar və güclü API inteqrasiyası ilə biznes və şəxsi maliyyəni idarə edin.</p>
+            <ul class="about-features">
+                <li><span class="af-icon">⚡</span>Anında yenilənən məzənnələr</li>
+                <li><span class="af-icon">🔒</span>Təhlükəsiz API əlaqəsi</li>
+                <li><span class="af-icon">📊</span>Trend analiz və qrafiklər</li>
+                <li><span class="af-icon">🗄</span>ASP.NET MVC + SQL Server</li>
+            </ul>
+        </div>
+        <div class="about-visual">
+            <div class="about-orb-card">
+                <div class="aoc-inner" id="aocInner">
+                    <div class="aoc-currency" id="aocCurrency">1 USD</div>
+                    <div class="aoc-equals">=</div>
+                    <div class="aoc-result" id="aocResult">1.70 AZN</div>
+                </div>
+                <div class="aoc-ring r1"></div>
+                <div class="aoc-ring r2"></div>
+                <div class="aoc-ring r3"></div>
+            </div>
+        </div>
+    </div>
+</section>

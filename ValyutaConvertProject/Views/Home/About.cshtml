@@ -1,0 +1,212 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Haqqımızda";
+}
+
+@* ═══════════════════════════════════════════
+   Views/Home/About.cshtml
+   HomeController → public IActionResult About() => View();
+   Navbarda: <a asp-controller="Home" asp-action="About">Haqqında</a>
+═══════════════════════════════════════════ *@
+
+<div class="about-page">
+
+    @* ── Hero ── *@
+    <section class="about-hero">
+        <div class="about-hero-inner">
+            <span class="section-tag">// HAQQIMIZDA</span>
+            <h1 class="about-hero-title">
+                Real məzənnə.<br />
+                <span class="gradient-text">Real vaxt.</span>
+            </h1>
+            <p class="about-hero-sub">
+                NexRate, 170+ valyuta üzrə canlı məzənnə məlumatlarını
+                ASP.NET Core MVC texnologiyası ilə təqdim edən müasir maliyyə platformasıdır.
+            </p>
+        </div>
+        <div class="about-hero-glow"></div>
+    </section>
+
+    @* ── Stat kartları ── *@
+    <section class="about-stats-section">
+        <div class="about-stats-grid">
+            <div class="about-stat-card">
+                <div class="asc-icon">🌍</div>
+                <div class="asc-num"><span class="stat-num" data-target="170">0</span>+</div>
+                <div class="asc-label">Valyuta</div>
+                <div class="asc-desc">Dünya üzrə bütün əsas valyutalar</div>
+            </div>
+            <div class="about-stat-card accent">
+                <div class="asc-icon">⚡</div>
+                <div class="asc-num"><span class="stat-num" data-target="99">0</span>.9%</div>
+                <div class="asc-label">Uptime</div>
+                <div class="asc-desc">Fasiləsiz real-vaxtlı məlumat</div>
+            </div>
+            <div class="about-stat-card">
+                <div class="asc-icon">🔄</div>
+                <div class="asc-num"><span class="stat-num" data-target="60">0</span>s</div>
+                <div class="asc-label">Yenilənmə</div>
+                <div class="asc-desc">Hər dəqiqə avtomatik refresh</div>
+            </div>
+            <div class="about-stat-card">
+                <div class="asc-icon">🔒</div>
+                <div class="asc-num"><span class="stat-num" data-target="256">0</span>-bit</div>
+                <div class="asc-label">Şifrələmə</div>
+                <div class="asc-desc">Təhlükəsiz SSL/TLS əlaqəsi</div>
+            </div>
+        </div>
+    </section>
+
+    @* ── Missiya ── *@
+    <section class="about-mission">
+        <div class="about-two-col">
+            <div class="about-col-text">
+                <span class="section-tag">// MİSSİYA</span>
+                <h2>Niyə NexRate?</h2>
+                <p>
+                    Valyuta məzənnələri hər gün milyonlarla insanın maliyyə qərarlarına təsir edir —
+                    səyahətdən biznes əməliyyatlarına qədər. NexRate bu məlumatı şəffaf,
+                    sürətli və hər kəs üçün əlçatan etmək üçün yaradılıb.
+                </p>
+                <p>
+                    ExchangeRate-API ilə inteqrasiya, ASP.NET Core MVC arxitekturası
+                    və SQL Server verilənlər bazası ilə qurulmuş bu platform
+                    həm istifadəçilər, həm də geliştiricilər üçün nəzərdə tutulub.
+                </p>
+                <div class="about-features-list">
+                    <div class="af-item">
+                        <span class="af-dot accent"></span>
+                        <span>Canlı API inteqrasiyası — ExchangeRate-API v6</span>
+                    </div>
+                    <div class="af-item">
+                        <span class="af-dot green"></span>
+                        <span>Server-side proxy — API key gizli qalır</span>
+                    </div>
+                    <div class="af-item">
+                        <span class="af-dot purple"></span>
+                        <span>Entity Framework Core + SQL Server LocalDB</span>
+                    </div>
+                    <div class="af-item">
+                        <span class="af-dot gold"></span>
+                        <span>Responsive dizayn — mobil, tablet, desktop</span>
+                    </div>
+                </div>
+            </div>
+
+            @* Canlı məzənnə mini kart *@
+            <div class="about-col-visual">
+                <div class="mission-card">
+                    <div class="mc-header">
+                        <span class="mc-tag">// CANLI</span>
+                        <span class="mc-dot"></span>
+                    </div>
+                    <div class="mc-rate-display">
+                        <div id="aocCurrency" class="mc-from">1 USD</div>
+                        <div class="mc-eq">=</div>
+                        <div id="aocResult" class="mc-to">1.7000 AZN</div>
+                    </div>
+                    <div class="mc-footer">
+                        ExchangeRate-API · <span id="mcTime">—</span>
+                    </div>
+                    <div class="mc-ring r1"></div>
+                    <div class="mc-ring r2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ── Texnologiya stack ── *@
+    <section class="about-tech">
+        <div class="about-tech-inner">
+            <span class="section-tag" style="text-align:center;display:block">// TEXNOLOGİYA</span>
+            <h2 style="text-align:center;font-family:var(--font-head);font-size:2rem;margin:12px 0 40px">
+                Necə qurulub?
+            </h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">⚙</div>
+                    <div class="tech-name">ASP.NET Core MVC</div>
+                    <div class="tech-desc">.NET 8 · Controller/View/Model arxitekturası</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🗄</div>
+                    <div class="tech-name">Entity Framework Core</div>
+                    <div class="tech-desc">Code-First · Migrations · SQL Server LocalDB</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🌐</div>
+                    <div class="tech-name">ExchangeRate-API</div>
+                    <div class="tech-desc">v6 REST API · 170+ valyuta · Free plan</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📊</div>
+                    <div class="tech-name">Chart.js</div>
+                    <div class="tech-desc">Trend qrafiklər · Animasiyalı vizuallar</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🎨</div>
+                    <div class="tech-name">Vanilla CSS/JS</div>
+                    <div class="tech-desc">Zero framework · Custom dark theme</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔧</div>
+                    <div class="tech-name">ViewComponents</div>
+                    <div class="tech-desc">DB-driven Navbar · Footer · Seed data</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ── Əlaqə ── *@
+    <section class="about-contact">
+        <div class="contact-card">
+            <span class="section-tag">// ƏLAQƏ</span>
+            <h2>Sualınız var?</h2>
+            <p>Texniki suallar, əməkdaşlıq və ya sadəcə salam demək üçün.</p>
+            <a href="mailto:info@nexrate.az" class="contact-btn">
+                ✉ info@nexrate.az
+            </a>
+        </div>
+    </section>
+
+</div>
+<script src="~/js/site.js"></script>
+
+@* ── Canlı vaxt göstəricisi ── *@
+<script>
+    (function(){
+        // Vaxtı yenilə
+        function tick() {
+            var el = document.getElementById("mcTime");
+            if (el) el.textContent = new Date().toLocaleTimeString("az-AZ");
+        }
+        tick();
+        setInterval(tick, 1000);
+
+        // Əgər app.js-dən state mövcuddursa, canlı məzənnə göstər
+        function tryRate() {
+            if (typeof state !== "undefined" && state.rates && state.rates["USD"] && state.rates["USD"]["AZN"]) {
+                var r = state.rates["USD"]["AZN"];
+                var fromEl = document.getElementById("aocCurrency");
+                var toEl   = document.getElementById("aocResult");
+                if (fromEl) fromEl.textContent = "1 USD";
+                if (toEl)   toEl.textContent   = r.toFixed(4) + " AZN";
+            } else {
+                // state yüklənməyibsə bir daha cəhd et
+                setTimeout(tryRate, 800);
+            }
+        }
+        tryRate();
+
+        // Stat counter animasiyası
+        document.querySelectorAll(".stat-num").forEach(function(el) {
+            var target = +el.dataset.target;
+            var cur = 0, step = target / 50;
+            var t = setInterval(function() {
+                cur = Math.min(cur + step, target);
+                el.textContent = Math.floor(cur);
+                if (cur >= target) clearInterval(t);
+            }, 20);
+        });
+    })();
+</script>

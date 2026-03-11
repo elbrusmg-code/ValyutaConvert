@@ -1,0 +1,31 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexRate — Valyuta Konvertoru</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- ASP.NET MVC-də bu faylı: Views/Currency/Index.cshtml adlandır -->
+    <!-- @{
+    ViewData["Title"] = "NexRate";
+        }
+ əlavə et -->
+</head>
+<body>
+
+  @await Component.InvokeAsync("Header");
+
+            @RenderBody()
+
+    @await Component.InvokeAsync("Footer")
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="~/js/site.js"></script>
+    
+                           
+</body>
+</html>
